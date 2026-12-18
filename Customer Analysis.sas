@@ -237,8 +237,8 @@ proc sql;
 title "Average Duration in Different Hours Weekend";
 select hour(start_time) as daytime "Hour", sum(duration)/count(trip_id) "Average Duration" format=4.1
 from orion.data_of_all
-where weekday(start_date) = 1
-or weekday(start_date) = 7
+where (weekday(start_date) = 1
+or weekday(start_date) = 7)
 and duration ^= 1440
 group by daytime;
 quit;
